@@ -247,7 +247,7 @@ export const primaryNav: PrimaryNavItem[] = [
     type: 'link',
     label: 'Specials',
     href: `${baseUrl}#specials`,
-    badge: '10% Off',
+    badge: 'Save $40',
   },
   {
     type: 'dropdown',
@@ -312,7 +312,7 @@ export const mobileNavGroups: MobileNavGroup[] = [
       { label: 'Massage Therapies', href: `${baseUrl}#services`, sublabel: 'À la carte full-body menu' },
       { label: 'Signature Head Spa', href: `${baseUrl}#head-spa`, sublabel: 'Waterfall scalp ritual', badge: 'Signature' },
       { label: 'Curated Packages', href: `${baseUrl}#packages`, sublabel: 'Head-to-toe rituals' },
-      { label: 'Thanksgiving & Nov Specials', href: `${baseUrl}#specials`, sublabel: '10% Off All Services & Combo Special', badge: '10% Off' },
+      { label: 'Monthly Special', href: `${baseUrl}#specials`, sublabel: 'Stone & Scent Combo Prestige — $145', badge: 'Save $40' },
     ],
   },
   {
@@ -337,7 +337,7 @@ export const mobileNavGroups: MobileNavGroup[] = [
 export const navLinks: NavLink[] = [
   { label: 'Massage', href: `${baseUrl}#services` },
   { label: 'Packages', href: `${baseUrl}#packages` },
-  { label: 'Thanksgiving Specials', href: `${baseUrl}#specials` },
+  { label: 'Monthly Special', href: `${baseUrl}#specials` },
   { label: 'Head Spa', href: `${baseUrl}#head-spa` },
   { label: 'Treatment Quiz', href: `${baseUrl}quiz` },
   { label: 'Journal', href: `${baseUrl}journal` },
@@ -352,76 +352,44 @@ export const navLinks: NavLink[] = [
 /* -------------------------------------------------------------------------- */
 
 export const monthlySpecial = {
-  /** Short month label shown in the eyebrow + hero ribbon, e.g. "August". */
-  month: 'November',
-  headline: 'Thanksgiving Gratitude & November Specials',
-  name: 'Thanksgiving Gratitude Special — 10% Off All Services & Stone & Scent Combo Prestige',
+  /** Short label shown in the eyebrow + hero ribbon, e.g. "December" or "Monthly Special". */
+  month: 'Monthly Special',
+  headline: 'Seasonal Spa Special',
+  name: 'Stone & Scent Combo Prestige ($185 Value)',
   /** Condensed name for the hero ribbon, where the full name is too long. */
-  shortName: 'Thanksgiving Gratitude Special: 10% OFF All Services',
-  /** Condensed sub-note for the hero ribbon. */
-  heroNote: 'Excludes already-discounted packages & Head Spa',
-  /** Direct Fresha booking link for all services. */
-  url: `${FRESHA_VENUE}/all-offer?venue=true&pId=${FRESHA_PID}`,
-  /** Duration tiers / headline options. */
+  shortName: 'Stone & Scent Combo Prestige',
+  /** Direct Fresha booking link for the combo prestige special. */
+  url: 'https://l.fresha.com/3s65ctzxb',
+  /** Duration tiers / headline options. First entry is the headline price (hero ribbon). */
   options: [
-    { duration: 'All Services', price: 105, value: 115 },
     { duration: '120 min', price: 145, value: 185 },
   ],
-  validity: 'Available through November 30th only.',
+  validity: 'Limited-time offer.',
   summary:
-    'Celebrate the season of gratitude with our biggest holiday offer! Enjoy 10% OFF all regular-priced services across our menu (excluding already-discounted packages and Head Spa), or indulge in our complete 120-minute Stone & Scent Combo Prestige for $145 (was $185).',
+    'Indulge in our complete 120-minute Stone & Scent Combo Prestige — a 90-minute customized full-body massage paired with 30 minutes of restorative foot reflexology with scrub, deeply penetrating hot stones, and calming aromatherapy for $145 (was $185).',
   inclusions: [
-    '10% OFF all regular-priced à-la-carte massages & restorative add-ons',
-    'Excludes already-discounted curated packages & Head Spa treatments',
-    '90-min body massage + 30-min foot reflexology with scrub (Combo Prestige)',
-    'Penetrating hot stones & calming aromatherapy (Combo Prestige)',
+    '90-min body massage (pick from Swedish, Sports, Thai, or Deep Tissue)',
+    '30-min foot reflexology with scrub',
+    'Penetrating hot stones',
+    'Calming aromatherapy or essential oil',
   ],
   items: [
     {
-      id: 'thanksgiving-10-off',
-      featured: true,
-      name: 'Thanksgiving Gratitude Special: 10% OFF All Services',
-      shortName: 'Thanksgiving Gratitude Special',
-      badge: 'Holiday Headline Offer · 10% Off Sitewide',
-      discountHighlight: '10% OFF',
-      discountSubheadline: 'All Regular-Priced Services',
-      exclusionNote: 'Excludes already-discounted packages & Head Spa · Cannot be combined with other offers',
-      price: null,
-      value: null,
-      duration: 'All Durations (60–120 min)',
-      summary:
-        'In gratitude for our wonderful community, enjoy 10% OFF every regular-priced massage and restorative add-on on our menu! Simply book your favorite eligible service online or by phone and enjoy your Thanksgiving savings at checkout (excludes already-discounted packages and Head Spa treatments).',
-      inclusions: [
-        '10% OFF all regular-priced à-la-carte Full-Body & Targeted Massages (Swedish, Deep Tissue, Sports, Thai, Prenatal, Lomi Lomi, Lymphatic, Foot & Upper Body)',
-        '10% OFF restorative massage add-ons (Hot Stone, Cupping, Aromatherapy, Stretch & more)',
-        'Valid on any duration — 60, 90, or 120 minutes',
-        'Excludes already-discounted packages & Head Spa treatments (cannot be combined with other discounts)',
-        'Discount applied at checkout — valid through November 30th only',
-      ],
-      ctaLabel: 'Browse & Book 10% Off Services',
-      url: `${FRESHA_VENUE}/all-offer?venue=true&pId=${FRESHA_PID}`,
-    },
-    {
       id: 's:26261893',
-      featured: false,
-      name: 'November Special: Stone & Scent Combo Prestige ($185 Value)',
+      name: 'Stone & Scent Combo Prestige ($185 Value)',
       shortName: 'Stone & Scent Combo Prestige',
       badge: 'Best Value · Save $40',
-      discountHighlight: null,
-      discountSubheadline: null,
-      exclusionNote: null,
       price: 145,
       value: 185,
       duration: '120 min',
       summary:
-        'Indulge in our ultimate 2-hour holiday retreat. Enjoy a customized 90-minute full-body massage paired with 30 minutes of restorative foot reflexology with scrub, deeply penetrating hot stone therapy, and calming aromatherapy essential oils.',
+        'Indulge in our ultimate 2-hour retreat. Enjoy a customized 90-minute full-body massage paired with 30 minutes of restorative foot reflexology with scrub, deeply penetrating hot stone therapy, and calming aromatherapy essential oils.',
       inclusions: [
         '90-min body massage (pick from Swedish, Sports, Thai, or Deep Tissue)',
         '30-min foot reflexology with scrub',
         'Penetrating hot stones',
         'Calming aromatherapy or essential oil',
       ],
-      ctaLabel: 'Book This Special',
       url: 'https://l.fresha.com/3s65ctzxb',
     },
   ],

@@ -1,7 +1,7 @@
 ---
-import { serviceCategories, bookingUrl, baseUrl, monthlySpecial } from '../../data/siteData';
+import { serviceCategories, bookingUrl, baseUrl } from '../../data/siteData';
 import ServiceTabs from '../react/ServiceTabs.tsx';
-import { Compass, ArrowRight, Sparkles } from 'lucide-react';
+import { Compass, ArrowRight } from 'lucide-react';
 
 // Attach the exact Fresha deep link and rich metadata to each service before handing off to the island.
 const categories = serviceCategories.map((c) => ({
@@ -36,40 +36,10 @@ const categories = serviceCategories.map((c) => ({
   <div class="h-20 sm:h-28 gradient-charcoal-to-sand"></div>
 
   <div class="container-px pt-4 sm:pt-8">
-    <header class="mx-auto mb-6 sm:mb-8 max-w-2xl text-center">
+    <header class="mx-auto mb-6 sm:mb-10 max-w-2xl text-center">
       <p class="eyebrow mb-4">Massage & Scalp Therapies</p>
       <h2 class="display-heading text-3xl sm:text-4xl lg:text-5xl">Treatment Menu</h2>
     </header>
-
-    <!-- Prominent Thanksgiving 10% Off Menu Banner -->
-    <div class="mx-auto mb-6 max-w-3xl">
-      <a
-        href="#specials"
-        class="group flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5 rounded-2xl border-2 border-gold/80 bg-charcoal text-sand p-4 sm:px-6 sm:py-4 shadow-md transition-all duration-300 hover:border-gold hover:shadow-lg"
-      >
-        <div class="flex items-start sm:items-center gap-3.5">
-          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold text-charcoal shadow-sm">
-            <Sparkles size={20} strokeWidth={2.2} />
-          </span>
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="rounded-full bg-gold/20 border border-gold/50 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-gold">
-                Thanksgiving Gratitude Special
-              </span>
-              <span class="text-sm sm:text-base font-bold text-gold">
-                10% OFF All Services
-              </span>
-            </div>
-            <p class="mt-1 text-xs text-sand/85">
-              {monthlySpecial.heroNote} · Discount applied at checkout through Nov 30
-            </p>
-          </div>
-        </div>
-        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-gold whitespace-nowrap shrink-0 sm:self-center">
-          View Offer <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
-        </span>
-      </a>
-    </div>
 
     <!-- Interactive Treatment Quiz recommendation callout -->
     <div class="mx-auto mb-12 max-w-2xl">
