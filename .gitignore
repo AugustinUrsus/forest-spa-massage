@@ -27,3 +27,10 @@ pnpm-debug.log*
 .vscode/
 .idea/
 *.swp
+
+# generated analytics reports (private business metrics)
+reports/
+
+# Cloudflare Worker local state & secrets
+analytics-worker/.wrangler/
+analytics-worker/.dev.vars

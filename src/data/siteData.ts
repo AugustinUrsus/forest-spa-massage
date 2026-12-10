@@ -168,6 +168,8 @@ export const analytics = {
   metaPixelId: import.meta.env.PUBLIC_META_PIXEL_ID ?? '',
   googleAdsId: import.meta.env.PUBLIC_GOOGLE_ADS_ID ?? '',
   adsBookingLabel: import.meta.env.PUBLIC_GOOGLE_ADS_BOOKING_LABEL ?? '',
+  clarityId: import.meta.env.PUBLIC_CLARITY_ID ?? '',
+  endpoint: import.meta.env.PUBLIC_ANALYTICS_ENDPOINT ?? '',
 } as const;
 
 /* -------------------------------------------------------------------------- */

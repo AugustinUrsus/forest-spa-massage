@@ -50,11 +50,13 @@ jobs:
         run: npm run build
         env:
           # Optional — set these as repository secrets to enable analytics.
-          # (When unset, the GA4 / Google Ads / Meta Pixel tags don't render.)
+          # (When unset, the GA4 / Google Ads / Meta Pixel / Clarity tags don't render.)
           PUBLIC_GA4_ID: ${{ secrets.PUBLIC_GA4_ID }}
           PUBLIC_META_PIXEL_ID: ${{ secrets.PUBLIC_META_PIXEL_ID }}
           PUBLIC_GOOGLE_ADS_ID: ${{ secrets.PUBLIC_GOOGLE_ADS_ID }}
           PUBLIC_GOOGLE_ADS_BOOKING_LABEL: ${{ secrets.PUBLIC_GOOGLE_ADS_BOOKING_LABEL }}
+          PUBLIC_CLARITY_ID: ${{ secrets.PUBLIC_CLARITY_ID }}
+          PUBLIC_ANALYTICS_ENDPOINT: ${{ secrets.PUBLIC_ANALYTICS_ENDPOINT }}
           # Domain is env-driven. PAGES_BASE set → github.io project preview; unset → custom domain.
           SITE_URL: ${{ vars.PAGES_BASE != '' && 'https://augustinursus.github.io' || 'https://www.forestspamassage.com' }}
           BASE_PATH: ${{ vars.PAGES_BASE != '' && vars.PAGES_BASE || '/' }}

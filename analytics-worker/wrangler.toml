@@ -1,0 +1,25 @@
+name = "forest-spa-analytics"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# Free D1 SQLite database — create once with:
+#   npx wrangler d1 create forest-spa-analytics
+# Then paste the returned database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "forest-spa-analytics"
+database_id = "71e28d0d-7ca5-4735-800a-ba3400711ae9"
+
+# Automated weekly Chinese digest: every Monday at 16:00 UTC (8 AM PST / 9 AM PDT)
+[triggers]
+crons = ["0 16 * * 1"]
+
+[vars]
+SITE_URL = "https://www.forestspamassage.com"
+ALLOWED_ORIGINS = "https://www.forestspamassage.com,https://forestspamassage.com,https://augustinursus.github.io,http://localhost:4321,http://127.0.0.1:4321"
+# Optional: paste your Microsoft Clarity project ID to show a quick-jump button in the dashboard
+CLARITY_PROJECT_ID = "zqr8itcq0m"
+# Optional: enable Monday email delivery via Resend (free tier: 3,000 emails/mo)
+# Also run: npx wrangler secret put RESEND_API_KEY
+REPORT_EMAIL_TO = ""
+REPORT_EMAIL_FROM = "Forest Spa Analytics <onboarding@resend.dev>"

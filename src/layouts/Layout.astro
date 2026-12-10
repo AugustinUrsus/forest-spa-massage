@@ -238,7 +238,10 @@ const activeSchemas = schemas && schemas.length > 0 ? schemas : [defaultBusiness
             }
             window.gtag = gtag;
             gtag('js', new Date());
-            if (ga4Id) gtag('config', ga4Id, { anonymize_ip: true });
+            if (ga4Id) {
+              gtag('set', 'linker', { domains: ['forestspamassage.com', 'fresha.com'] });
+              gtag('config', ga4Id, { anonymize_ip: true });
+            }
             if (adsId) gtag('config', adsId);
           </script>
         </>
@@ -279,6 +282,27 @@ const activeSchemas = schemas && schemas.length > 0 ? schemas : [defaultBusiness
             />
           </noscript>
         </>
+      )
+    }
+
+    <!-- Microsoft Clarity — free click heatmaps, scroll maps & session replays (only when configured) -->
+    {
+      analytics.clarityId && (
+        <script is:inline define:vars={{ clarityId: analytics.clarityId }}>
+          (function (c, l, a, r, i, t, y) {
+            if (localStorage.getItem('fs_notrack') === '1') return;
+            c[a] =
+              c[a] ||
+              function () {
+                (c[a].q = c[a].q || []).push(arguments);
+              };
+            t = l.createElement(r);
+            t.async = 1;
+            t.src = 'https://www.clarity.ms/tag/' + i;
+            y = l.getElementsByTagName(r)[0];
+            y.parentNode.insertBefore(t, y);
+          })(window, document, 'clarity', 'script', clarityId);
+        </script>
       )
     }
   </head>

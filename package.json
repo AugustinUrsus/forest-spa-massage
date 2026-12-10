@@ -10,6 +10,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "report": "node scripts/report-dashboard.mjs",
+    "report:7d": "node scripts/report-dashboard.mjs --days 7",
+    "report:30d": "node scripts/report-dashboard.mjs --days 30",
     "astro": "astro"
   },
   "dependencies": {
