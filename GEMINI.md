@@ -93,7 +93,7 @@ All CTAs route to **Fresha** via deep links. Two URL patterns exist in `src/data
 - `giftCards`: Direct gift cards link (`.../book-now/forest-spa-kbi5ew52/gift-cards?share=true&pId=2602780`).
 - `FRESHA_VENUE`: `https://www.fresha.com/a/forest-spa-poway-14168-poway-road-msk4ljro`
 - `FRESHA_PID`: `2602780`
-- **Memberships:** `memberships[].joinUrl` targets Fresha paid plans (`.../paid-plans/details?pId=2602780`, with `selected=3172024` for the $98 Plus plan).
+- **Memberships:** `memberships[].joinUrl` targets Fresha memberships (`.../paid-plans/details?pId=2602780` for $68, `.../memberships/8df489cd-e41b-50a4-9838-0b9241eb4586?pId=2602780` for the $98 Plus plan).
 
 ---
 

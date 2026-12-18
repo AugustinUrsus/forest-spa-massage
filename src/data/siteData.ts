@@ -1182,7 +1182,7 @@ export const memberships: Membership[] = [
       'Cancel anytime',
     ],
     joinUrl:
-      'https://www.fresha.com/a/forest-spa-poway-14168-poway-road-msk4ljro/paid-plans/details?menu=true&pId=2602780&selected=3172024&share=true&skipFirstStep=true',
+      'https://www.fresha.com/a/forest-spa-poway-14168-poway-road-msk4ljro/memberships/8df489cd-e41b-50a4-9838-0b9241eb4586?pId=2602780',
     featured: true,
   },
 ];
