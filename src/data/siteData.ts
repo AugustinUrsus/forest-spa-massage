@@ -249,7 +249,7 @@ export const primaryNav: PrimaryNavItem[] = [
     type: 'link',
     label: 'Specials',
     href: `${baseUrl}#specials`,
-    badge: 'Save $40',
+    badge: '$10 Off',
   },
   {
     type: 'dropdown',
@@ -314,7 +314,7 @@ export const mobileNavGroups: MobileNavGroup[] = [
       { label: 'Massage Therapies', href: `${baseUrl}#services`, sublabel: 'À la carte full-body menu' },
       { label: 'Signature Head Spa', href: `${baseUrl}#head-spa`, sublabel: 'Waterfall scalp ritual', badge: 'Signature' },
       { label: 'Curated Packages', href: `${baseUrl}#packages`, sublabel: 'Head-to-toe rituals' },
-      { label: 'Monthly Special', href: `${baseUrl}#specials`, sublabel: 'Stone & Scent Combo Prestige — $145', badge: 'Save $40' },
+      { label: 'Monthly Special', href: `${baseUrl}#specials`, sublabel: '$10 off all 90+ min services', badge: '$10 Off' },
     ],
   },
   {
@@ -353,49 +353,85 @@ export const navLinks: NavLink[] = [
 /*  Monthly Special — THE headline offer. Update this each month.             */
 /* -------------------------------------------------------------------------- */
 
-export const monthlySpecial = {
+export interface MonthlySpecialOption {
+  duration: string;
+  price: number;
+  value: number;
+}
+
+export interface MonthlySpecialItem {
+  id: string;
+  name: string;
+  shortName: string;
+  badge?: string;
+  discountHighlight?: string | null;
+  discountSubheadline?: string | null;
+  price?: number | null;
+  value?: number | null;
+  duration: string;
+  summary: string;
+  inclusions: string[];
+  ctaLabel?: string;
+  url: string;
+}
+
+export interface MonthlySpecialConfig {
+  month: string;
+  headline: string;
+  name: string;
+  shortName: string;
+  url: string;
+  options: MonthlySpecialOption[];
+  validity: string;
+  summary: string;
+  inclusions: string[];
+  items: MonthlySpecialItem[];
+}
+
+export const monthlySpecial: MonthlySpecialConfig = {
   /** Short label shown in the eyebrow + hero ribbon, e.g. "December" or "Monthly Special". */
   month: 'Monthly Special',
-  headline: 'Seasonal Spa Special',
-  name: 'Stone & Scent Combo Prestige ($185 Value)',
+  headline: 'Monthly Spa Special',
+  name: '$10 Off All 90+ Min Services',
   /** Condensed name for the hero ribbon, where the full name is too long. */
-  shortName: 'Stone & Scent Combo Prestige',
-  /** Direct Fresha booking link for the combo prestige special. */
-  url: 'https://l.fresha.com/3s65ctzxb',
-  /** Duration tiers / headline options. First entry is the headline price (hero ribbon). */
-  options: [
-    { duration: '120 min', price: 145, value: 185 },
-  ],
-  validity: 'Limited-time offer.',
+  shortName: '$10 Off All 90+ Min Services',
+  /** Direct Fresha booking link for all services. */
+  url: `${FRESHA_VENUE}/all-offer?venue=true&pId=${FRESHA_PID}`,
+  /** Duration tiers / headline options (used for fixed-price offers; empty for flat/percent discounts). */
+  options: [],
+  validity: 'Limited-time offer · Applied at checkout.',
   summary:
-    'Indulge in our complete 120-minute Stone & Scent Combo Prestige — a 90-minute customized full-body massage paired with 30 minutes of restorative foot reflexology with scrub, deeply penetrating hot stones, and calming aromatherapy for $145 (was $185).',
+    'Give your body extra time to unwind and save! Enjoy $10 off any service of 90 minutes or longer — including full-body massages, Signature Head Spa sessions, couples massages, and curated packages.',
   inclusions: [
-    '90-min body massage (pick from Swedish, Sports, Thai, or Deep Tissue)',
-    '30-min foot reflexology with scrub',
-    'Penetrating hot stones',
-    'Calming aromatherapy or essential oil',
+    'Applies to all 90-min and 120-min services across our entire menu',
+    'Valid on all massage modalities (Swedish, Deep Tissue, Sports, Thai, Prenatal, Lomi Lomi, Lymphatic & Foot)',
+    'Includes 90+ min Signature Head Spa, Couples, Four Hands & Curated Packages',
+    'Discount applied at checkout — cannot be combined with other offers',
   ],
   items: [
     {
-      id: 's:26261893',
-      name: 'Stone & Scent Combo Prestige ($185 Value)',
-      shortName: 'Stone & Scent Combo Prestige',
-      badge: 'Best Value · Save $40',
-      price: 145,
-      value: 185,
-      duration: '120 min',
+      id: 'monthly-10-off-90plus',
+      name: '$10 Off All 90+ Min Services',
+      shortName: '$10 Off All 90+ Min Services',
+      badge: 'Monthly Special · Save $10',
+      discountHighlight: '$10 OFF',
+      discountSubheadline: 'All 90+ Min Services',
+      price: null,
+      value: null,
+      duration: '90 min & 120 min',
       summary:
-        'Indulge in our ultimate 2-hour retreat. Enjoy a customized 90-minute full-body massage paired with 30 minutes of restorative foot reflexology with scrub, deeply penetrating hot stone therapy, and calming aromatherapy essential oils.',
+        'Give your body the extra time it deserves. Enjoy $10 off any service 90 minutes or longer — from restorative full-body massages and Signature Head Spa rituals to couples sessions and curated packages.',
       inclusions: [
-        '90-min body massage (pick from Swedish, Sports, Thai, or Deep Tissue)',
-        '30-min foot reflexology with scrub',
-        'Penetrating hot stones',
-        'Calming aromatherapy or essential oil',
+        'Applies to every 90-min and 120-min service across our entire menu',
+        'Valid on all massage modalities (Swedish, Deep Tissue, Sports, Thai, Prenatal, Lomi Lomi, Lymphatic & Foot)',
+        'Includes 90+ min Signature Head Spa, Couples Massage, Four Hands & Curated Packages',
+        'Discount applied at checkout — cannot be combined with other offers',
       ],
-      url: 'https://l.fresha.com/3s65ctzxb',
+      ctaLabel: 'Book 90+ Min Service',
+      url: `${FRESHA_VENUE}/all-offer?venue=true&pId=${FRESHA_PID}`,
     },
   ],
-} as const;
+};
 
 /** Standing offers that run alongside the monthly special. */
 export const standingOffers = [

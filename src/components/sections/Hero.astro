@@ -33,10 +33,14 @@ import { photos } from '../../data/photos';
       >
         <Sparkles size={15} />
         <span>
-          {monthlySpecial.month} · {monthlySpecial.shortName} — {
-            monthlySpecial.options.length > 1 ? 'from ' : ''
-          }${monthlySpecial.options[0].price}
-          <span class="text-gold/60 line-through">${monthlySpecial.options[0].value}</span>
+          {monthlySpecial.month} · {monthlySpecial.shortName}
+          {monthlySpecial.options.length > 0 && (
+            <>
+              {' — '}
+              {monthlySpecial.options.length > 1 ? 'from ' : ''}${monthlySpecial.options[0].price}{' '}
+              <span class="text-gold/60 line-through">${monthlySpecial.options[0].value}</span>
+            </>
+          )}
         </span>
         <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5" />
       </a>

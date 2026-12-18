@@ -32,19 +32,39 @@ const offerIcons = { Coins, Sunrise } as const;
                 {item.name}
               </h3>
 
-              <!-- Price row -->
-              <div class="mt-5 flex flex-wrap items-end gap-x-3 gap-y-2">
-                <span class="text-3xl sm:text-4xl font-semibold leading-none text-gold">
-                  ${item.price}
-                </span>
-                <span class="text-base sm:text-lg leading-none text-sand/50 line-through">
-                  ${item.value}
-                </span>
-                <span class="inline-flex items-center rounded-full bg-gold px-2.5 py-0.5 text-xs font-semibold text-charcoal">
-                  Save ${item.value - item.price}
-                </span>
-                <span class="text-xs sm:text-sm text-sand/70">· {item.duration}</span>
-              </div>
+              <!-- Price or Discount row -->
+              {item.discountHighlight ? (
+                <div class="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-2">
+                  <span class="text-3xl sm:text-4xl font-semibold leading-none text-gold">
+                    {item.discountHighlight}
+                  </span>
+                  {item.discountSubheadline && (
+                    <span class="text-base sm:text-lg font-medium leading-none text-sand">
+                      {item.discountSubheadline}
+                    </span>
+                  )}
+                  <span class="text-xs sm:text-sm text-sand/70">· {item.duration}</span>
+                </div>
+              ) : (
+                item.price != null && (
+                  <div class="mt-5 flex flex-wrap items-end gap-x-3 gap-y-2">
+                    <span class="text-3xl sm:text-4xl font-semibold leading-none text-gold">
+                      ${item.price}
+                    </span>
+                    {item.value != null && (
+                      <>
+                        <span class="text-base sm:text-lg leading-none text-sand/50 line-through">
+                          ${item.value}
+                        </span>
+                        <span class="inline-flex items-center rounded-full bg-gold px-2.5 py-0.5 text-xs font-semibold text-charcoal">
+                          Save ${item.value - item.price}
+                        </span>
+                      </>
+                    )}
+                    <span class="text-xs sm:text-sm text-sand/70">· {item.duration}</span>
+                  </div>
+                )
+              )}
 
               <p class="mt-5 text-sm sm:text-base leading-relaxed text-sand/80">
                 {item.summary}
@@ -52,7 +72,9 @@ const offerIcons = { Coins, Sunrise } as const;
 
               <!-- Inclusions checklist -->
               <div class="mt-6 border-t border-sand/10 pt-5">
-                <p class="eyebrow mb-3.5 text-xs text-gold">What's Included</p>
+                <p class="eyebrow mb-3.5 text-xs text-gold">
+                  {item.discountHighlight ? 'Offer Details' : "What's Included"}
+                </p>
                 <ul class="space-y-2.5 text-sm">
                   {item.inclusions.map((inclusion) => (
                     <li class="flex items-start gap-2.5">
@@ -74,7 +96,7 @@ const offerIcons = { Coins, Sunrise } as const;
                 data-book="monthly-special"
                 class="btn btn-on-dark w-full sm:w-auto"
               >
-                <CalendarHeart size={18} strokeWidth={1.6} /> Book This Special
+                <CalendarHeart size={18} strokeWidth={1.6} /> {item.ctaLabel ?? 'Book This Special'}
               </a>
               <span class="text-xs text-sand/60">{monthlySpecial.validity}</span>
             </div>
