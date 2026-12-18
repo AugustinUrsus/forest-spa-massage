@@ -314,7 +314,7 @@ export const mobileNavGroups: MobileNavGroup[] = [
       { label: 'Massage Therapies', href: `${baseUrl}#services`, sublabel: 'À la carte full-body menu' },
       { label: 'Signature Head Spa', href: `${baseUrl}#head-spa`, sublabel: 'Waterfall scalp ritual', badge: 'Signature' },
       { label: 'Curated Packages', href: `${baseUrl}#packages`, sublabel: 'Head-to-toe rituals' },
-      { label: 'Monthly Special', href: `${baseUrl}#specials`, sublabel: '$10 off all 90+ min services', badge: '$10 Off' },
+      { label: 'Monthly Special', href: `${baseUrl}#specials`, sublabel: '$10 off 90+ min services (excl. Head Spa)', badge: '$10 Off' },
     ],
   },
   {
@@ -366,6 +366,7 @@ export interface MonthlySpecialItem {
   badge?: string;
   discountHighlight?: string | null;
   discountSubheadline?: string | null;
+  exclusionNote?: string | null;
   price?: number | null;
   value?: number | null;
   duration: string;
@@ -392,40 +393,41 @@ export const monthlySpecial: MonthlySpecialConfig = {
   /** Short label shown in the eyebrow + hero ribbon, e.g. "December" or "Monthly Special". */
   month: 'Monthly Special',
   headline: 'Monthly Spa Special',
-  name: '$10 Off All 90+ Min Services',
+  name: '$10 Off 90+ Min Services',
   /** Condensed name for the hero ribbon, where the full name is too long. */
-  shortName: '$10 Off All 90+ Min Services',
+  shortName: '$10 Off 90+ Min Services (Excl. Head Spa)',
   /** Direct Fresha booking link for all services. */
   url: `${FRESHA_VENUE}/all-offer?venue=true&pId=${FRESHA_PID}`,
   /** Duration tiers / headline options (used for fixed-price offers; empty for flat/percent discounts). */
   options: [],
-  validity: 'Limited-time offer · Applied at checkout.',
+  validity: 'Limited-time offer · Excludes Head Spa · Applied at checkout.',
   summary:
-    'Give your body extra time to unwind and save! Enjoy $10 off any service of 90 minutes or longer — including full-body massages, Signature Head Spa sessions, couples massages, and curated packages.',
+    'Give your body extra time to unwind and save! Enjoy $10 off any service of 90 minutes or longer — including full-body massages, couples massages, and curated massage packages (excludes Head Spa treatments).',
   inclusions: [
-    'Applies to all 90-min and 120-min services across our entire menu',
+    'Applies to 90-min and 120-min services across our menu (excludes Head Spa)',
     'Valid on all massage modalities (Swedish, Deep Tissue, Sports, Thai, Prenatal, Lomi Lomi, Lymphatic & Foot)',
-    'Includes 90+ min Signature Head Spa, Couples, Four Hands & Curated Packages',
-    'Discount applied at checkout — cannot be combined with other offers',
+    'Includes 90+ min Couples Massage, Four Hands & Curated Massage Packages',
+    'Excludes Signature Head Spa & Head Spa combos — applied at checkout, cannot be combined with other offers',
   ],
   items: [
     {
       id: 'monthly-10-off-90plus',
-      name: '$10 Off All 90+ Min Services',
-      shortName: '$10 Off All 90+ Min Services',
+      name: '$10 Off 90+ Min Services',
+      shortName: '$10 Off 90+ Min Services (Excl. Head Spa)',
       badge: 'Monthly Special · Save $10',
       discountHighlight: '$10 OFF',
-      discountSubheadline: 'All 90+ Min Services',
+      discountSubheadline: '90+ Min Services',
+      exclusionNote: 'Excludes Head Spa treatments (including Head Spa combos) · Cannot be combined with other offers',
       price: null,
       value: null,
       duration: '90 min & 120 min',
       summary:
-        'Give your body the extra time it deserves. Enjoy $10 off any service 90 minutes or longer — from restorative full-body massages and Signature Head Spa rituals to couples sessions and curated packages.',
+        'Give your body the extra time it deserves. Enjoy $10 off any service 90 minutes or longer — from restorative full-body massages and couples sessions to curated massage packages (excludes Head Spa treatments).',
       inclusions: [
-        'Applies to every 90-min and 120-min service across our entire menu',
+        'Applies to 90-min and 120-min services across our menu (excludes Head Spa)',
         'Valid on all massage modalities (Swedish, Deep Tissue, Sports, Thai, Prenatal, Lomi Lomi, Lymphatic & Foot)',
-        'Includes 90+ min Signature Head Spa, Couples Massage, Four Hands & Curated Packages',
-        'Discount applied at checkout — cannot be combined with other offers',
+        'Includes 90+ min Couples Massage, Four Hands & Curated Massage Packages',
+        'Excludes Signature Head Spa & Head Spa combos — applied at checkout, cannot be combined with other offers',
       ],
       ctaLabel: 'Book 90+ Min Service',
       url: `${FRESHA_VENUE}/all-offer?venue=true&pId=${FRESHA_PID}`,

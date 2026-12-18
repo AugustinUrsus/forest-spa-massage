@@ -1,5 +1,5 @@
 ---
-import { Coins, Sunrise, Check, CalendarHeart, Sparkles } from 'lucide-react';
+import { Coins, Sunrise, Check, CalendarHeart, Sparkles, Info } from 'lucide-react';
 import { monthlySpecial, standingOffers, baseUrl } from '../../data/siteData';
 
 const offerIcons = { Coins, Sunrise } as const;
@@ -34,16 +34,24 @@ const offerIcons = { Coins, Sunrise } as const;
 
               <!-- Price or Discount row -->
               {item.discountHighlight ? (
-                <div class="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-2">
-                  <span class="text-3xl sm:text-4xl font-semibold leading-none text-gold">
-                    {item.discountHighlight}
-                  </span>
-                  {item.discountSubheadline && (
-                    <span class="text-base sm:text-lg font-medium leading-none text-sand">
-                      {item.discountSubheadline}
+                <div class="mt-5">
+                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-2">
+                    <span class="text-3xl sm:text-4xl font-semibold leading-none text-gold">
+                      {item.discountHighlight}
                     </span>
+                    {item.discountSubheadline && (
+                      <span class="text-base sm:text-lg font-medium leading-none text-sand">
+                        {item.discountSubheadline}
+                      </span>
+                    )}
+                    <span class="text-xs sm:text-sm text-sand/70">· {item.duration}</span>
+                  </div>
+                  {item.exclusionNote && (
+                    <div class="mt-3.5 inline-flex items-start gap-2 rounded-xl border border-gold/25 bg-gold/10 px-3.5 py-2 text-xs sm:text-sm text-gold">
+                      <Info size={15} className="mt-0.5 shrink-0" />
+                      <span>{item.exclusionNote}</span>
+                    </div>
                   )}
-                  <span class="text-xs sm:text-sm text-sand/70">· {item.duration}</span>
                 </div>
               ) : (
                 item.price != null && (
